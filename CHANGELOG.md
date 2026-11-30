@@ -2,6 +2,30 @@
 
 All changes to the Printer Buddy web UI, newest first.
 
+################################2026-11-29 sterling m cameras/picker-button################################
+
+## Cameras: one small camera button opens the camera list
+
+The row of camera buttons on a camera is replaced by a small camera button at the top right (next to full screen on the printer page) that opens a list of the printer's cameras and Grid; the camera panel's "Cameras" edit button is now the last item in that list ("Edit cameras…"), so on the printer page the button also shows for a printer with one camera or none. The list closes on a pick, a click outside it, or Escape. *Why:* the camera buttons and the edit button took up space on the picture; Fluidd and Mainsail also switch cameras from one small menu button.
+
+Lines changed:
+- `index.html` — 246–256 the camera button and its list; 1143–1177 build the list, open and close it, Edit cameras…
+- `panels/camera/camera/camera.js` — 27–28 the panel lets the camera button offer Edit cameras… instead of adding its own button; 35 undo that when the panel is removed
+- `panels/camera/camera/camera.css` — 18 the old edit button's styles removed
+
+################################end of entry################################
+
+################################2026-11-29 intensivecarebear80 cameras/overlay-chamber-stop################################
+
+## Camera overlay: chamber temperature and Stop, and a plain camera on the printer page
+
+The camera overlay shows the chamber temperature under Nozzle and Bed when the printer has a chamber sensor (the core's `chamber` / `chamber_target`). While printing or paused it has a small Stop button: the first tap arms it ("Tap again") for 4 s and a second tap cancels the print, but only once it has been armed for 1 s, so an accidental double tap can't cancel; there is no pop-up, which would drop you out of full screen. The printer page's camera card is now a plain camera, with the overlay only in full screen (the panels around it show the same things); Quick view keeps its overlay. *Why:* to see the chamber and stop a print from the camera in full screen without leaving it.
+
+Lines changed:
+- `index.html` — 202 the printer page's camera card without the overlay; 203–205 the Stop button, hidden when idle; 221 a hidden temperature row stays hidden; 1332–1353 the Chamber row, the Stop button and its arming; 1357–1358 wire Stop once and remember the printer; 1367–1368 show the chamber temperature
+
+################################end of entry################################
+
 ################################2026-11-29 sterling m thermals/humidity-pressure-gas################################
 
 ## Thermals: humidity, pressure and gas under a sensor's temperature
