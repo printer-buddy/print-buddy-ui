@@ -2,6 +2,17 @@
 
 All changes to the Printer Buddy web UI, newest first.
 
+################################2026-11-29 intensivecarebear80 thermals/nozzle-0################################
+
+## Thermals: "Nozzle 0" on printers with several nozzles
+
+With more than one nozzle the first is named "Nozzle 0", in line with Nozzle 1, 2… and the T0, T1… tools; a printer with one nozzle still shows "Extruder". The rows follow the core's new order (nozzles, bed, chamber, other heaters, other sensors such as stepper drivers). *Why:* on a Snapmaker U1 the list read "Extruder, Heater Bed, Cavity, Nozzle 1, Nozzle 2, Nozzle 3".
+
+Lines changed:
+- `panels/control/thermals/thermals.js` — 36 the first nozzle's name; 106 know the sensor order before naming the graph's lines
+
+################################end of entry################################
+
 ################################2026-11-29 intensivecarebear80 mmu/refill-undo-on-reject################################
 
 ## Auto-refill boxes go back to the printer's setting when it rejects a change
