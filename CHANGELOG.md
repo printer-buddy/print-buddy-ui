@@ -2,6 +2,17 @@
 
 All changes to the Printer Buddy web UI, newest first.
 
+################################2026-11-29 sterling m thermals/humidity-pressure-gas################################
+
+## Thermals: humidity, pressure and gas under a sensor's temperature
+
+A temperature sensor with a humidity, pressure or gas reading (AHT10/1x/2x/3x, BME280, HTU21D, SHT3x, SGP40…) now shows each one on its own small line under the temperature: humidity in %, pressure in hPa, and gas as a VOC index on an SGP40 or as a resistance (Ω, kΩ, MΩ) on the others. *Why:* Fluidd and Mainsail show these too, and Printer Buddy only showed the temperature.
+
+Lines changed:
+- `panels/control/thermals/thermals.js` — 36 format a resistance; 146–150 the extra lines under the temperature
+
+################################end of entry################################
+
 ################################2026-11-29 intensivecarebear80 thermals/nozzle-0################################
 
 ## Thermals: "Nozzle 0" on printers with several nozzles
