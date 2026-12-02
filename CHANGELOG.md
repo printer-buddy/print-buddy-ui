@@ -2,6 +2,17 @@
 
 All changes to the Printer Buddy web UI, newest first.
 
+################################2026-12-02 sterling m cameras/picker-stop-fixes################################
+
+## Camera list fits the camera, and an armed Stop belongs to one printer
+
+The camera list is limited to the room left in the camera and scrolls when it has more items than fit, so Grid and Edit cameras… can't be cut off on a small camera. An armed overlay Stop now remembers its printer: switching the overlay to another printer (Quick view or the printer page) clears it, and a tap for a different printer arms Stop again instead of cancelling. *Why:* review of the camera picker and overlay Stop; an armed Stop could cancel the next printer's print with one tap.
+
+Lines changed:
+- `index.html` — 251 the list scrolls; 1157 limit the list to the camera's height; 1340–1347 remember which printer Stop was armed for and re-arm for another; 1362 clear the arming when the overlay changes printer
+
+################################end of entry################################
+
 ################################2026-11-29 sterling m cameras/picker-button################################
 
 ## Cameras: one small camera button opens the camera list

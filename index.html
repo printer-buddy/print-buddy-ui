@@ -248,7 +248,7 @@ Additional term (AGPL-3.0 section 7c, mark changed versions): if you make any ch
   :hover > .camsw, .camsw:focus-within, .camsw.open { opacity: 1; }
   @media (hover: none) { .camsw { opacity: .8; } }
   .camsw-btn { width: 36px; min-height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; background: rgba(11,11,13,.82); color: #fff; }
-  .camsw-list { position: absolute; right: 0; top: calc(100% + 6px); min-width: 160px; display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 10px; background: rgba(11,11,13,.94); }
+  .camsw-list { position: absolute; right: 0; top: calc(100% + 6px); min-width: 160px; display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 10px; background: rgba(11,11,13,.94); overflow-y: auto; }
   .camsw-list[hidden] { display: none; }
   .camsw-list button { min-height: 34px; padding: 0 12px; text-align: left; background: transparent; color: #fff; font-size: 14px; white-space: nowrap; }
   .camsw-list button[aria-pressed="true"] { background: var(--orange); color: #1A1005; }
@@ -1154,6 +1154,7 @@ function setupCamBox(box, img, p, sel) {
     btn.onclick = e => {
       e.stopPropagation();
       if (!list.hidden) return close();
+      list.style.maxHeight = `${box.getBoundingClientRect().bottom - btn.getBoundingClientRect().bottom - 18}px`;
       list.hidden = false; sw.classList.add("open"); btn.setAttribute("aria-expanded", "true"); document.addEventListener("pointerdown", outside, true);
     };
     list.onclick = e => {
@@ -1336,11 +1337,14 @@ const CAM_OVL = `<div class="co-state"><span class="co-label"></span><b class="c
 // so an accidental double tap can't cancel (no pop-up: it would drop you out of full screen)
 function wireCamStop(ovl) {
   const stop = ovl.querySelector(".co-stop");
-  let armedAt = 0, timer = 0;
-  const reset = () => { clearTimeout(timer); armedAt = 0; stop.textContent = "Stop"; };
+  let armedAt = 0, armedPid = "", timer = 0;
+  const reset = () => { clearTimeout(timer); armedAt = 0; armedPid = ""; stop.textContent = "Stop"; };
+  ovl.coStopReset = reset;
   stop.onclick = async e => {
     e.stopPropagation();
-    if (!armedAt) { armedAt = Date.now(); stop.textContent = "Tap again"; timer = setTimeout(reset, 4000); return; }
+    if (!armedAt || armedPid !== ovl.dataset.pid) {
+      reset(); armedAt = Date.now(); armedPid = ovl.dataset.pid; stop.textContent = "Tap again"; timer = setTimeout(reset, 4000); return;
+    }
     if (Date.now() - armedAt < 1000) return;
     reset();
     const p = printers.get(+ovl.dataset.pid);
@@ -1355,6 +1359,7 @@ function setCamOverlay(ovl, p, id, camOk) {
   ovl.hidden = !(p && camOk);
   if (ovl.hidden) return;
   if (!ovl.firstElementChild) { ovl.innerHTML = CAM_OVL; wireCamStop(ovl); }
+  if (ovl.dataset.pid !== String(id)) ovl.coStopReset?.();
   ovl.dataset.pid = id;
   const active = p.state === "printing" || p.state === "paused";
   const [label, , color] = look(statusOf(p));
